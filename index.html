@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sukuna security portfolio</title>
-<meta name="claude:search" content="A dark, neon-accented personal portfolio for a web security researcher who goes by the alias Sukuna. It shows an animated attack-surface network in the hero, a featured critical IDOR finding from a private vulnerability disclosure program, private tool projects such as an automated recon pipeline and a vulnerability hunting orchestrator, methodology, OWASP Top 10 skills, CTF platforms, planned write-ups and contact links. It resembles a hacker or bug bounty hunter portfolio site with a built-in command terminal.">
+<meta name="claude:search" content="A dark, neon-accented personal portfolio for a web security researcher who goes by the alias Sukuna. It shows an animated attack-surface network in the hero, a featured critical account takeover finding (JWT misconfiguration chained with IDOR) from a private vulnerability disclosure program, private tool projects such as an automated recon pipeline and a vulnerability hunting orchestrator, methodology, OWASP Top 10 skills, CTF platforms, planned write-ups and contact links. It resembles a hacker or bug bounty hunter portfolio site with a built-in command terminal.">
 <meta name="description" content="Sukuna: offensive web security, bug bounty and CTF portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,8 @@ nav ul a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;
 nav ul a:hover,nav ul a.act{color:var(--ink);background:#0f1d2b}
 .kbd{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--dim);font:14px var(--mono);cursor:pointer}
 .kbd b{color:var(--cyan);font-weight:600}
-@media(max-width:900px){nav ul{display:none}.kbd{margin-left:auto}}
+nav ul a,.kbd{white-space:nowrap}
+@media(max-width:1100px){nav ul{display:none}.kbd{margin-left:auto}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
@@ -111,8 +112,9 @@ nav ul a:hover,nav ul a.act{color:var(--ink);background:#0f1d2b}
 .req{background:#060c13;padding:20px;font:14px/1.75 var(--mono);color:#b9cbd8}
 .req h4{margin:0 0 10px;font:600 12px var(--mono);color:var(--dim)}
 .req .m{color:var(--green)}.req .k{color:var(--cyan)}
-#idv{background:rgba(34,228,255,.12);border-radius:4px;padding:0 4px;transition:background .3s,color .3s}
-#idv.hot{background:rgba(255,59,92,.2);color:var(--red)}
+#idv,#tokp{background:rgba(34,228,255,.12);border-radius:4px;padding:0 4px;transition:background .3s,color .3s}
+#idv.hot,#tokp.hot{background:rgba(255,59,92,.2);color:var(--red)}
+#addr{transition:color .3s}#addr.bad{color:var(--red);font-weight:600}
 #own{transition:color .3s}#own.bad{color:var(--red);font-weight:600}
 .verdict{display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid var(--line);font:600 14px var(--mono);color:var(--green);transition:color .3s}
 .verdict.bad{color:var(--red)}
@@ -260,7 +262,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
 <section class="strip">
   <div class="wrap stats">
     <div class="stat"><b class="red">Critical</b><span>Severity of my top finding</span></div>
-    <div class="stat"><b>IDOR</b><span>Broken access control</span></div>
+    <div class="stat"><b>JWT + IDOR</b><span>Chained into full account takeover</span></div>
     <div class="stat"><b>VDP</b><span>Responsibly disclosed, acknowledged</span></div>
     <div class="stat"><b>OWASP</b><span>Top 10 tested in the field</span></div>
   </div>
@@ -277,12 +279,12 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
     <div class="finding">
       <article class="card rv">
         <span class="sev"><i class="dot" style="background:var(--red);box-shadow:0 0 10px var(--red)"></i>Critical</span>
-        <h3>IDOR exposing other users' data</h3>
-        <p style="color:var(--dim)">An object reference in an authenticated API was trusted without an ownership check. Changing a single identifier returned records that belonged to other accounts, a textbook break of access control at scale.</p>
+        <h3>Account takeover via JWT misconfiguration + IDOR</h3>
+        <p style="color:var(--dim)">The server trusted the user ID inside the JWT without properly validating the token. Changing that one ID claim let me act as any account on the platform, then change its details: a full account takeover chained from an auth flaw and missing access control.</p>
         <div class="meta">
           <div><small>Program</small><strong>Private VDP</strong></div>
-          <div><small>Class</small><strong>Broken access control</strong></div>
-          <div><small>OWASP</small><strong>A01 Broken Access Control</strong></div>
+          <div><small>Class</small><strong>JWT misconfiguration + IDOR</strong></div>
+          <div><small>OWASP</small><strong>A07 Auth Failures · A01 Access Control</strong></div>
           <div><small>Status</small><strong style="color:var(--green)">Acknowledged</strong></div>
         </div>
         <div class="gauge" id="gauge">
@@ -293,25 +295,27 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
           <li>Recon</li><li>Hypothesis</li><li>Proof</li><li>Report</li><li>Acknowledged</li>
         </ol>
       </article>
-      <div class="demo rv" aria-label="Animated illustration of an IDOR">
-        <div class="tbar"><div style="display:flex;gap:8px"><span></span><span></span><span></span></div><em>how an IDOR works</em></div>
+      <div class="demo rv" aria-label="Animated illustration of JWT tampering leading to account takeover">
+        <div class="tbar"><div style="display:flex;gap:8px"><span></span><span></span><span></span></div><em>how the JWT + IDOR chain works</em></div>
         <div class="reqs">
           <div class="req">
             <h4>Request</h4>
-            <div><span class="m">GET</span> /api/v1/orders/<span id="idv">48213</span></div>
+            <div><span class="m">PATCH</span> /api/v1/account</div>
             <div><span class="k">Host:</span> app.example</div>
-            <div><span class="k">Cookie:</span> session=my-own-account</div>
+            <div style="overflow-wrap:anywhere"><span class="k">Authorization:</span> Bearer eyJhbGciOiJIUzI1NiJ9.<span id="tokp">eyJzdWIiOjEwMDF9</span>.sig</div>
+            <h4 style="margin-top:14px">Decoded JWT payload</h4>
+            <div>{ "sub": <span id="idv">1001</span>, "role": "user" }</div>
           </div>
           <div class="req">
             <h4>Response <span id="code">200 OK</span></h4>
             <div>{</div>
-            <div>&nbsp;&nbsp;"order": <span id="oid">48213</span>,</div>
+            <div>&nbsp;&nbsp;"account": <span id="oid">1001</span>,</div>
             <div>&nbsp;&nbsp;"owner": <span id="own">"me"</span>,</div>
-            <div>&nbsp;&nbsp;"address": <span id="addr">"my address"</span></div>
+            <div>&nbsp;&nbsp;"email": <span id="addr">"updated"</span></div>
             <div>}</div>
           </div>
         </div>
-        <div class="verdict" id="verdict">✓ Ownership matches the session</div>
+        <div class="verdict" id="verdict">✓ Token belongs to this account</div>
         <p class="note">An illustration of the bug class with made-up values, not the real target.</p>
       </div>
     </div>
@@ -347,7 +351,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
     <div class="head rv">
       <div>
         <h2>OWASP Top 10, in practice</h2>
-        <p class="lead">The 2025 list I test against on every target. The one I've turned into a critical report is marked.</p>
+        <p class="lead">The 2025 list I test against on every target. The two categories my critical report chained together are marked.</p>
       </div>
     </div>
     <div class="owasp" id="olist"></div>
@@ -434,7 +438,7 @@ const CFG = {
   ],
   ctfCats: ['Web', 'Recon', 'Crypto', 'Forensics', 'OSINT'],
   writeups: [           // set url when published; status shows on the card
-    { t: 'Hunting IDORs: my methodology', d: 'Sanitized lessons from a critical access-control finding', url: '', s: 'Planned' },
+    { t: 'From JWT tampering to account takeover', d: 'Sanitized lessons from my critical JWT + IDOR finding', url: '', s: 'Planned' },
     { t: 'OWASP Top 10 field notes', d: 'What each category looks like in real apps', url: '', s: 'Planned' },
     { t: 'CTF walkthroughs', d: 'Web and recon challenges, step by step', url: '', s: 'Planned' }
   ],
@@ -468,7 +472,8 @@ const METHOD = [
 $('#mlist').innerHTML = METHOD.map(([i, t, d], n) => `<div class="card rv" style="transition-delay:${n * 90}ms"><span class="n">step ${n + 1}</span><div class="ico">${ico(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const OWASP = ['Broken Access Control', 'Security Misconfiguration', 'Software Supply Chain Failures', 'Cryptographic Failures', 'Injection', 'Insecure Design', 'Authentication Failures', 'Software or Data Integrity Failures', 'Security Logging and Alerting Failures', 'Mishandling of Exceptional Conditions'];
-$('#olist').innerHTML = OWASP.map((t, i) => `<div class="card ow rv${i ? '' : ' hit'}" style="transition-delay:${(i % 5) * 60}ms"><code>A${String(i + 1).padStart(2, '0')}:2025</code><h3>${t}</h3>${i ? '' : '<span class="tag">Critical finding reported</span>'}</div>`).join('');
+const HIT = [0, 6];   // A01 Broken Access Control, A07 Authentication Failures
+$('#olist').innerHTML = OWASP.map((t, i) => { const h = HIT.includes(i); return `<div class="card ow rv${h ? ' hit' : ''}" style="transition-delay:${(i % 5) * 60}ms"><code>A${String(i + 1).padStart(2, '0')}:2025</code><h3>${t}</h3>${h ? '<span class="tag">Critical finding reported</span>' : ''}</div>`; }).join('');
 
 const tl = CFG.tools.map(t => `<span>${esc(t)}</span>`).join('');
 $('#tools').innerHTML = tl + tl;
@@ -594,11 +599,13 @@ const SCRIPT = [
   ['d', 'https://cdn.target.example      [200]'],
   ['c', '$ katana -u https://app.target.example -jc | grep /api/'],
   ['h', '/api/v1/profile'],
-  ['h', '/api/v1/orders/{id}'],
-  ['h', '/api/v1/invoices/{id}/download'],
-  ['c', '$ # replay orders/{id} as user B with user A\'s id'],
-  ['d', 'HTTP/2 200  owner=user_a  (session=user_b)'],
-  ['r', '[!] Access control missing: IDOR confirmed'],
+  ['h', '/api/v1/account'],
+  ['h', '/api/v1/account/email'],
+  ['c', '$ jwt decode $TOKEN'],
+  ['d', '{ "sub": 1001, "role": "user" }'],
+  ['c', '$ # set sub to another user\'s id, replay PATCH /api/v1/account'],
+  ['d', 'HTTP/2 200  account=1002  (token issued to 1001)'],
+  ['r', '[!] Tampered JWT accepted + IDOR: account takeover'],
   ['c', '$ ./report --severity critical --program private-vdp'],
   ['h', '✓ Report submitted · triaged · acknowledged']
 ];
@@ -629,25 +636,26 @@ const fObs = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .4 });
 fObs.observe($('#gauge'));
 
-const idv = $('#idv'), oid = $('#oid'), own = $('#own'), addr = $('#addr'), ver = $('#verdict');
+const idv = $('#idv'), oid = $('#oid'), own = $('#own'), addr = $('#addr'), ver = $('#verdict'), tokp = $('#tokp');
 let bad = false;
 const flip = () => {
   bad = !bad;
-  const id = bad ? '48214' : '48213';
+  const id = bad ? '1002' : '1001';
   idv.textContent = id; oid.textContent = id;
-  idv.classList.toggle('hot', bad);
-  own.textContent = bad ? '"another_user"' : '"me"';
-  addr.textContent = bad ? '"their private address"' : '"my address"';
+  tokp.textContent = bad ? 'eyJzdWIiOjEwMDJ9' : 'eyJzdWIiOjEwMDF9';   // base64url of {"sub":1002} / {"sub":1001}
+  idv.classList.toggle('hot', bad); tokp.classList.toggle('hot', bad);
+  own.textContent = bad ? '"victim"' : '"me"';
+  addr.textContent = bad ? '"changed by attacker"' : '"updated"';
   own.classList.toggle('bad', bad); addr.classList.toggle('bad', bad);
   ver.classList.toggle('bad', bad);
-  ver.textContent = bad ? '✗ Same session, someone else\'s data: IDOR' : '✓ Ownership matches the session';
+  ver.textContent = bad ? '✗ Tampered token accepted: account takeover' : '✓ Token belongs to this account';
 };
 if (!reduce) setInterval(flip, 2600);
 
 /* ---------- attack-surface network canvas ---------- */
 const cv = $('#net'), cx = cv.getContext('2d');
 let W = 0, H = 0, nodes = [], packets = [], mouse = { x: -9999, y: -9999 }, running = true, scanX = -200;
-const LABELS = ['api-gw', '/auth', '/admin', 'cdn', '/api/users', '/orders/{id}', 'db', 'sso', '/upload', 'graphql'];
+const LABELS = ['api-gw', '/auth', '/admin', 'cdn', '/api/users', '/api/account', 'db', 'sso', '/upload', 'graphql'];
 const build = () => {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   W = cv.clientWidth; H = cv.clientHeight;
@@ -699,7 +707,7 @@ const draw = () => {
       cx.fillStyle = '#ff3b5c';
     } else cx.fillStyle = a.hot > .05 ? `rgba(61,255,154,${.5 + a.hot * .5})` : 'rgba(150,215,235,.7)';
     cx.beginPath(); cx.arc(a.x, a.y, a.r + (a.hot * 1.5), 0, 6.283); cx.fill();
-    if (a.label) { cx.fillStyle = a.target ? '#ff8a9e' : 'rgba(142,163,181,.85)'; cx.fillText(a.label + (a.target ? '  ← IDOR' : ''), a.x + 8, a.y - 8); }
+    if (a.label) { cx.fillStyle = a.target ? '#ff8a9e' : 'rgba(142,163,181,.85)'; cx.fillText(a.label + (a.target ? '  ← JWT + IDOR' : ''), a.x + 8, a.y - 8); }
   }
 };
 const loop = () => { if (running) draw(); if (!reduce) requestAnimationFrame(loop); };
@@ -721,7 +729,7 @@ const CMDS = {
   help: () => out('whoami  findings  projects  skills  tools  ctf  writeups  contact  socials  clear  exit', 'h'),
   projects: () => { (CFG.projects || []).forEach(p => out(`[${/build/i.test(p.status) ? 'BUILDING' : 'PRIVATE'}] ${p.name}: ${p.desc}`, 'h')); setTimeout(() => go('projects'), 900); },
   whoami: () => { out(`${CFG.handle}: ${CFG.roles.join(' · ')}`); out('Hunting broken access control, auth flaws and logic bugs.'); },
-  findings: () => { out('[CRITICAL] IDOR exposing other users\' data · private VDP · acknowledged', 'r'); out('Jumping to findings…', 'd'); setTimeout(() => go('findings'), 700); },
+  findings: () => { out('[CRITICAL] Account takeover via JWT misconfiguration + IDOR · private VDP · acknowledged', 'r'); out('Jumping to findings…', 'd'); setTimeout(() => go('findings'), 700); },
   skills: () => { out(OWASP.map((t, i) => `A${String(i + 1).padStart(2, '0')} ${t}`).join('\n')); },
   tools: () => out(CFG.tools.join(', ')),
   ctf: () => { out('Categories: ' + CFG.ctfCats.join(', ')); setTimeout(() => go('ctf'), 700); },
