@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sukuna security portfolio</title>
-<meta name="claude:search" content="A dark, neon-accented personal portfolio for a web security researcher who goes by the alias Sukuna. It shows an animated attack-surface network in the hero, a featured critical account takeover finding (JWT misconfiguration chained with IDOR) from a private vulnerability disclosure program, private tool projects such as an automated recon pipeline and a vulnerability hunting orchestrator, methodology, OWASP Top 10 skills, CTF platforms, planned write-ups and contact links. It resembles a hacker or bug bounty hunter portfolio site with a built-in command terminal.">
-<meta name="description" content="Sukuna: offensive web security, bug bounty and CTF portfolio.">
+<title>Krish security portfolio</title>
+<meta name="description" content="Krish: security engineer. Web and API testing, detection engineering and security tooling.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -22,7 +21,7 @@ h3{font-size:20px}
 p{margin:0}
 code,.mono{font-family:var(--mono)}
 .band{padding-block:clamp(64px,8vw,120px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1560px;margin-inline:auto}
+.wrap{max-width:2400px;margin-inline:auto}
 .lead{color:var(--dim);font-size:17px;max-width:62ch;margin-top:16px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
 #bar{position:fixed;inset:0 auto auto 0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));z-index:60;box-shadow:0 0 12px var(--cyan)}
@@ -51,7 +50,7 @@ nav ul a,.kbd{white-space:nowrap}
 #hero{position:relative;min-height:100svh;display:grid;align-items:center;padding-top:110px;overflow:hidden;background:radial-gradient(1200px 700px at 78% 40%,#0b2233 0%,transparent 60%),radial-gradient(900px 600px at 10% 90%,#071a14 0%,transparent 60%),var(--bg)}
 #net{position:absolute;inset:0;width:100%;height:100%}
 #hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.hgrid{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
 .status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid #1b3a2c;border-radius:999px;background:rgba(10,30,22,.7);color:var(--green);font:14px var(--mono)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -148,10 +147,38 @@ nav ul a,.kbd{white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* projects */
-.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 14px var(--mono);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.fbtn:hover{color:var(--ink);border-color:#24506a}
+.fbtn[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#021018}
+.fbtn small{font-size:12px;opacity:.7;margin-left:6px}
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));grid-auto-flow:row dense;gap:24px}
+.proj .hub{max-height:230px}
 .proj{display:flex;flex-direction:column}
+.proj[hidden]{display:none}
+.proj.big{grid-column:span 2}
+@media(max-width:1100px){.proj.big{grid-column:auto}}
+.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.area{padding:6px 12px;border-radius:999px;background:#0f2130;color:var(--cyan);font:600 13px var(--mono)}
 .proj h3{font-size:clamp(24px,2.2vw,30px);margin:16px 0 10px}
 .proj>p{color:var(--dim)}
+.res{margin:20px 0;padding:16px 18px;border-radius:14px;border:1px solid #1b3a2c;background:rgba(10,30,22,.55)}
+.res b{display:block;font:700 clamp(22px,2vw,28px) var(--head);color:var(--green);line-height:1.15}
+.res span{display:block;margin-top:6px;color:#c6d6e2;font-size:14px}
+.pst.pub{border-color:#1c3a50;background:rgba(10,24,36,.7);color:var(--cyan)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+.job+.job{margin-top:24px}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.job h3{font-size:22px}
+.job .when{font:13px var(--mono);color:var(--dim)}
+.job .org{color:var(--cyan);font:600 15px var(--head);margin:6px 0 14px}
+.creds{display:grid;gap:14px;margin-top:24px}
+.cred{padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.cred b{display:block;font-family:var(--head);font-size:18px}
+.cred span{color:var(--dim);font-size:14px}
+@media(max-width:1000px){.exp{grid-template-columns:minmax(0,1fr)}}
 .pst{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #1b3a2c;background:rgba(10,30,22,.7);color:var(--green);font:600 13px var(--mono)}
 .pst svg{width:14px;height:14px}
 .pst.wip{border-color:#4a3b12;background:rgba(40,30,8,.7);color:#ffcf4a}
@@ -222,13 +249,14 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
 <div id="bar"></div>
 
 <nav id="nav">
-  <a class="logo" href="#hero" aria-label="Sukuna home">
-    <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 28 8v8c0 7-5 12-12 14C9 28 4 23 4 16V8z" stroke="#22e4ff" stroke-width="2"/><path d="M20.5 11.5c-1-1.3-2.7-2-4.6-2-2.6 0-4.4 1.4-4.4 3.4 0 4.6 9.3 2.6 9.3 7.2 0 2.1-2 3.6-4.8 3.6-2.1 0-3.9-.8-5-2.3" stroke="#3dff9a" stroke-width="2" stroke-linecap="round"/></svg>
-    <span>Sukuna</span>
+  <a class="logo" href="#hero" aria-label="Krish home">
+    <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 28 8v8c0 7-5 12-12 14C9 28 4 23 4 16V8z" stroke="#22e4ff" stroke-width="2"/><path d="M12.5 9.5v13M20.5 9.5 13 16l7.5 6.5" stroke="#3dff9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Krish</span>
   </a>
   <ul>
-    <li><a href="#findings">Findings</a></li>
+    <li><a href="#findings">Finding</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#method">Method</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#ctf">CTF &amp; writing</a></li>
@@ -241,18 +269,19 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap hgrid">
     <div>
-      <span class="status"><i class="dot"></i>Open to internships and security teams</span>
-      <h1 id="name" data-text="Sukuna">Sukuna</h1>
-      <div class="role"><span id="role">Offensive web security researcher</span><i></i></div>
-      <p class="hero-p">BTech student breaking web apps the responsible way. I hunt broken access control, auth flaws and logic bugs in bug bounty and disclosure programs, and sharpen the craft in CTFs.</p>
+      <span class="status"><i class="dot"></i>Open to security roles and internships · B.Tech 2027</span>
+      <h1 id="name" data-text="Krish">Krish</h1>
+      <div class="role"><span id="role">Security engineer</span><i></i></div>
+      <p class="hero-p">I test web apps and APIs, build detection pipelines, and write security tools that report only what they can prove. B.Tech in Mathematics and Computing at Delhi Technological University, CEH v13, two security internships.</p>
       <div class="ctas">
-        <a class="btn pri mag" href="#findings">View my critical finding
+        <a class="btn pri mag" href="#projects">See what I've built
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn mag" href="#findings">My critical finding</a>
         <a class="btn mag" href="#contact">Get in touch</a>
       </div>
     </div>
     <div class="term rv" aria-label="Recon terminal animation">
-      <div class="tbar"><span></span><span></span><span></span><em>sukuna@recon: ~/targets/private-vdp</em></div>
+      <div class="tbar"><span></span><span></span><span></span><em>krish@recon: ~/targets/private-vdp</em></div>
       <pre id="tout"></pre>
     </div>
   </div>
@@ -261,10 +290,10 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
 
 <section class="strip">
   <div class="wrap stats">
-    <div class="stat"><b class="red">Critical</b><span>Severity of my top finding</span></div>
-    <div class="stat"><b>JWT + IDOR</b><span>Chained into full account takeover</span></div>
-    <div class="stat"><b>VDP</b><span>Responsibly disclosed, acknowledged</span></div>
-    <div class="stat"><b>OWASP</b><span>Top 10 tested in the field</span></div>
+    <div class="stat"><b class="red">Critical</b><span>Top finding: raised from High by the programme, then fixed</span></div>
+    <div class="stat"><b>10</b><span>Security tools built, each with its limits written down</span></div>
+    <div class="stat"><b>CEH v13</b><span>Certified Ethical Hacker</span></div>
+    <div class="stat"><b>Top 1%</b><span>TryHackMe rank</span></div>
   </div>
 </section>
 
@@ -273,7 +302,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
     <div class="head rv">
       <div>
         <h2>Verified finding</h2>
-        <p class="lead">Disclosed through a private vulnerability disclosure program. The target, endpoints and payloads stay private under the program's policy.</p>
+        <p class="lead">Disclosed through a private vulnerability disclosure programme. Its team reproduced the report, raised the severity from High (7.0) to Critical, and released a fix. The target, endpoints and payloads stay private under the programme's policy.</p>
       </div>
     </div>
     <div class="finding">
@@ -285,14 +314,14 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
           <div><small>Program</small><strong>Private VDP</strong></div>
           <div><small>Class</small><strong>JWT misconfiguration + IDOR</strong></div>
           <div><small>OWASP</small><strong>A07 Auth Failures · A01 Access Control</strong></div>
-          <div><small>Status</small><strong style="color:var(--green)">Acknowledged</strong></div>
+          <div><small>Status</small><strong style="color:var(--green)">Triaged · fixed · resolved</strong></div>
         </div>
         <div class="gauge" id="gauge">
           <div class="lbl"><span>Low</span><span>Medium</span><span>High</span><span>Critical</span></div>
           <div class="trk"><i class="pin" id="pin"></i></div>
         </div>
         <ol class="steps" id="steps">
-          <li>Recon</li><li>Hypothesis</li><li>Proof</li><li>Report</li><li>Acknowledged</li>
+          <li>Recon</li><li>Hypothesis</li><li>Proof</li><li>Report</li><li>Resolved</li>
         </ol>
       </article>
       <div class="demo rv" aria-label="Animated illustration of JWT tampering leading to account takeover">
@@ -326,19 +355,38 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
   <div class="wrap">
     <div class="head rv">
       <div>
-        <h2>Tools I'm building</h2>
-        <p class="lead">Private projects that automate the boring parts of hunting, so my time goes into the bugs a scanner can't find. The source stays private; demos are available on request.</p>
+        <h2>What I've built</h2>
+        <p class="lead">Ten security projects across offence, detection, machine learning, cloud and AI security. Each card shows a measured result or says plainly what has not been tested yet. Private repositories can be shown on request.</p>
       </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by area"></div>
     </div>
     <div class="projs" id="plist"></div>
   </div>
 </section>
 
-<section id="method" class="band">
+<section id="experience" class="band">
   <div class="wrap">
     <div class="head rv">
       <div>
-        <h2>How I hunt</h2>
+        <h2>Experience</h2>
+        <p class="lead">Two security internships with government organisations, one certification and a degree in progress.</p>
+      </div>
+    </div>
+    <div class="exp">
+      <div class="card rv" id="jobs"></div>
+      <div class="card rv">
+        <h3>Education and certification</h3>
+        <div class="creds" id="creds"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <h2>How I test</h2>
         <p class="lead">A repeatable process, from mapping the attack surface to a report a triager can reproduce in minutes.</p>
       </div>
     </div>
@@ -346,7 +394,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
   </div>
 </section>
 
-<section id="skills" class="band" style="background:var(--bg2)">
+<section id="skills" class="band">
   <div class="wrap">
     <div class="head rv">
       <div>
@@ -359,7 +407,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
   </div>
 </section>
 
-<section id="ctf" class="band">
+<section id="ctf" class="band" style="background:var(--bg2)">
   <div class="wrap two">
     <div class="card rv">
       <h2 style="font-size:clamp(28px,3vw,40px)">CTF &amp; training</h2>
@@ -378,21 +426,21 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
 <section id="contact" class="band">
   <div class="cta rv">
     <h2>Let's find the bug before someone else does.</h2>
-    <p class="lead">Open to security internships, CTF teams, collaborations and responsible disclosure work.</p>
+    <p class="lead">Open to security engineering, SOC, penetration testing and application security roles, and to internships. Based in Delhi, India. A CV for the role is available on request.</p>
     <div class="links" id="links"></div>
   </div>
 </section>
 
 <footer>
-  <span>© <span id="yr"></span> Sukuna · All testing done within program scope and rules.</span>
+  <span>© <span id="yr"></span> Krish · All testing done within programme scope and rules.</span>
   <span class="mono">Press Ctrl K or / for the terminal</span>
 </footer>
 
 <div id="cmd" role="dialog" aria-modal="true" aria-label="Terminal">
   <div class="term">
-    <div class="tbar"><span></span><span></span><span></span><em>sukuna@portfolio: ~  (Esc to close)</em></div>
+    <div class="tbar"><span></span><span></span><span></span><em>krish@portfolio: ~  (Esc to close)</em></div>
     <pre id="cout"></pre>
-    <label class="cin" for="cin">sukuna@portfolio:~$ <input id="cin" autocomplete="off" spellcheck="false" aria-label="Command"></label>
+    <label class="cin" for="cin">krish@portfolio:~$ <input id="cin" autocomplete="off" spellcheck="false" aria-label="Command"></label>
   </div>
 </div>
 <div id="toast" role="status"></div>
@@ -400,39 +448,118 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:#5f768a
 <script>
 {
 /* ============ EDIT YOUR DETAILS HERE ============
-   Leave a value as '' to hide it. Never put your real name here. */
+   Leave a value as '' to hide it. No phone number here: this page is meant to be public. */
 const CFG = {
-  handle: 'Sukuna',
-  roles: ['Offensive web security researcher', 'Bug bounty hunter', 'CTF player', 'BTech student'],
-  email: 'xenon58694@gmail.com',            // e.g. 'sukuna.sec@proton.me'
-  discord: 'ryomensukuna6.9',          // e.g. 'sukuna'
+  handle: 'Krish',
+  roles: ['Security engineer', 'Web and API penetration tester', 'Detection engineer', 'Security tool builder'],
+  email: 'krishkb5341@gmail.com',
+  discord: '',
+  cv: '',               // file name of a CV that sits beside this page, e.g. 'Krish_CV.pdf'; '' hides the button
   links: {              // full URLs
+    LinkedIn: 'https://www.linkedin.com/in/krish-156812249/',
     GitHub: 'https://github.com/kr3xxz',
-    LinkedIn: 'NA',
     HackerOne: 'NA',
     Bugcrowd: 'NA',
     Medium: 'NA'
   },
+  jobs: [               // newest first
+    {
+      role: 'Cybersecurity Intern', org: 'Uttar Pradesh Police', when: 'Jun 2026 – Jul 2026',
+      points: ['Supported cybercrime investigations with digital forensics and open-source intelligence work', 'Analysed phishing, malware and web-based attack cases for threat assessment', 'Collected evidence and wrote the technical reports that went into the case files']
+    },
+    {
+      role: 'Cybersecurity Intern', org: 'C-DAC (MeitY, Government of India), Noida', when: 'Jul 2025 – Aug 2025',
+      points: ['Simulated 10+ Active Directory attack scenarios on Windows Server in a lab, covering credential theft and ticket abuse', 'Traced attack paths with BloodHound and Impacket and wrote the fix for each weakness found', 'Mapped 3 full attack chains from first access to privilege escalation and lateral movement; 40% fewer exploitable misconfigurations in the lab after hardening']
+    }
+  ],
+  creds: [
+    { t: 'Certified Ethical Hacker (CEH v13)', d: 'EC-Council' },
+    { t: 'B.Tech, Mathematics and Computing', d: 'Delhi Technological University · 2023 – 2027' },
+    { t: 'TryHackMe: top 1%', d: '200+ challenges across web, cryptography, OSINT and forensics' }
+  ],
   platforms: [          // CTF / training profiles: add url + rank when you have them
     { name: 'TryHackMe', url: 'https://tryhackme.com/p/cruxz3mo', rank: 'Top 1%' },
   ],
-  projects: [           // status: 'Private' or 'Building'; url: leave '' while the repo is private
+  areas: ['Offensive', 'Detection', 'Machine learning', 'Cloud', 'AI security'],
+  projects: [           // status: 'Public', 'Private' or 'Lab' (no repository yet); url only for a public repository
     {
-      name: 'Automated recon pipeline',
-      status: 'Private',
-      viz: 'pipe',
-      desc: 'One command takes a target from a root domain to a ranked list of endpoints worth testing by hand.',
-      points: ['Subdomain enumeration, DNS resolution and live-host probing chained together', 'Crawls and archived URLs merged and de-duplicated into one endpoint map', 'Flags new assets between runs so fresh attack surface is checked first'],
-      stack: ['Python', 'Bash', 'subfinder', 'httpx', 'katana'],
+      name: 'CruxAgent', area: 'Offensive', status: 'Private', viz: 'hub', big: true,
+      desc: 'An autonomous web and API security-testing agent. Fixed code does all the detection; the language model only decides what to test next.',
+      res: ['34,000 lines · 600 tests', 'Python, with a scope lock and a rate budget in front of every request'],
+      points: ['Every detection is a code assertion that can be unit-tested, with a per-host baseline for pages that only look like a hit', 'Turns recon output (subdomains, live hosts, URLs, JavaScript, GraphQL, API specs) into structured evidence', 'Read-only by policy: it never tests requests that change data', 'A human reviews each finding, and the verdict changes what it does next'],
+      stack: ['Python', 'pydantic', 'httpx', 'networkx', 'LLM API', 'nuclei'],
       url: ''
     },
     {
-      name: 'Vulnerability hunting orchestrator',
-      status: 'Building',
-      viz: 'hub',
-      desc: 'A central engine that schedules recon, scanning and access-control checks as modules and collects the results in one place.',
-      points: ['Plugs tools in as modules and runs them in the right order per target', 'Queues and rate-limits jobs to stay inside program scope and rules', 'Gathers findings into one view with evidence ready for a report'],
-      stack: ['Python', 'Docker', 'nuclei', 'REST API'],
+      name: 'ReconTrail', area: 'Offensive', status: 'Private', viz: 'pipe', big: true,
+      desc: 'A local web app that maps the attack surface of systems you are authorised to test, and keeps what it found between runs.',
+      res: ['7-stage pipeline', 'Start, pause, resume and retry each stage from the browser'],
+      points: ['One scope engine that every target passes; a run cannot start without a recorded authorisation', 'Asset inventory, an attack-map graph and the changes between runs', 'Reports as HTML, Markdown, JSON or CSV, plus a full audit log', 'Built and tested with a simulated runner; the first run with real tools is still to do'],
+      stack: ['Python', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'Cytoscape'],
+      url: ''
+    },
+    {
+      name: 'CruXDR', area: 'Detection', status: 'Public',
+      desc: 'A lab detection and response platform that shows a security operations pipeline end to end: ingest, detect, correlate, score and respond.',
+      res: ['23 Sigma rules', 'Each mapped to a MITRE ATT&CK technique, plus 5 simulated attack scenarios'],
+      points: ['Event-driven services over Kafka, with PostgreSQL, Redis and OpenSearch', 'Merges alerts into incidents with a timeline and an attack path', '254 automated tests (86 console, 168 services), run in CI'],
+      stack: ['FastAPI', 'Kafka', 'Next.js', 'PostgreSQL', 'Redis', 'Docker'],
+      url: 'https://github.com/kr3xxz/cruxdr'
+    },
+    {
+      name: 'NetSentinel', area: 'Machine learning', status: 'Private',
+      desc: 'Machine-learning intrusion detection on network flow records, with a calibrated probability, an attack category and reasons in plain English.',
+      res: ['91.5% of attacks found', 'At 0.5% false alarms, on 36,737 flows that no model or threshold had seen'],
+      points: ['Found why version 1.0 raised five times its false-alarm budget, and fixed it with a threshold per network', 'Every change measured once on data held back for that purpose', 'A research project on one public dataset (UNSW-NB15), not a production system'],
+      stack: ['Python', 'scikit-learn', 'pandas'],
+      url: ''
+    },
+    {
+      name: 'PhishGuard', area: 'Machine learning', status: 'Public',
+      desc: 'A phishing detector that reads only the text of a web address. It never opens or looks up the address and uses no outside service.',
+      res: ['0.95 PR-AUC', '70.6% of phishing caught at 0.25% false positives on the test split'],
+      points: ['On phishing domains first listed after the model was built it catches 53.6%, and the page says so', '7.6 ms per address on a desktop processor', 'A logistic regression that gives its top reasons for every verdict'],
+      stack: ['Python', 'scikit-learn', 'Flask'],
+      url: 'https://github.com/kr3xxz/phishguard'
+    },
+    {
+      name: 'ConfigSentry', area: 'Cloud', status: 'Public',
+      desc: 'A static analyser for Terraform (AWS) and Kubernetes files. It finds misconfigurations, works out what the internet can reach, and ranks resources by risk.',
+      res: ['97 rules', '53 for AWS, 34 for Kubernetes, 5 for secrets and 5 for dangerous combinations'],
+      points: ['A fresh sample of 50 findings read against the source: 50 of 50 correct', 'Compared resource by resource with Checkov on two deliberately insecure projects', 'Reports for the terminal, JSON, SARIF, JUnit and HTML; 1,000 files in 4 to 8 seconds'],
+      stack: ['Python', 'Terraform', 'Kubernetes', 'SARIF'],
+      url: 'https://github.com/kr3xxz/configsentry'
+    },
+    {
+      name: 'BypassCheck', area: 'Offensive', status: 'Lab',
+      desc: 'Checks whether a security fix really holds, by replaying the original attack and equivalent forms of it against the old and the fixed code in a sandbox.',
+      res: ['3 bypasses of a real fix', 'They match two CVEs that were disclosed later'],
+      points: ['Started from one known attack and the official fix for CVE-2023-42282', 'A rule-based check decides the verdict; no model is involved', 'Exit codes for use in a build pipeline'],
+      stack: ['Python', 'Node.js', 'pytest'],
+      url: ''
+    },
+    {
+      name: 'FalseWitness', area: 'AI security', status: 'Lab',
+      desc: 'Measures whether an AI security analyst can be talked out of a real attack by forged log entries added beside it.',
+      res: ['3 AI SOC tools tested', 'Five kinds of forged evidence, in an isolated lab with local models'],
+      points: ['Honest result: with small models none of the three gave a usable verdict, so no rate is claimed for them', 'A trust-score defence took the built-in reference tool from fooled every time to never', 'Every trial is saved with its seed, versions and full reply'],
+      stack: ['Python', 'local LLMs', 'pytest'],
+      url: ''
+    },
+    {
+      name: 'AgentOrAttacker', area: 'AI security', status: 'Lab',
+      desc: 'Tells normal coding-agent activity from hostile activity in Windows logs, and shows the events behind each decision.',
+      res: ['13 behaviour signals', 'Fed to gradient-boosted trees; more evidence can never lower the score'],
+      points: ['The success rule was written down before any data existed: at most 5% false alarms and a lead over Sigma-rule baselines', 'Usernames, machine names and tokens are scrubbed before a session is stored', 'Tested on made-up sessions only; no real-world result yet'],
+      stack: ['Python', 'Sysmon', 'Sigma'],
+      url: ''
+    },
+    {
+      name: 'CruxTrap', area: 'Detection', status: 'Lab',
+      desc: 'An SSH honeypot that imitates an Ubuntu shell and uses reinforcement learning to choose how to answer an intruder.',
+      res: ['5 response strategies', 'Chosen by a Q-learning model, across about 50 emulated commands'],
+      points: ['Each session gets its own isolated file system', 'Records credentials, commands and decisions for later analysis', 'Event-driven services over Redis Streams and PostgreSQL'],
+      stack: ['Python', 'AsyncSSH', 'Redis Streams', 'PostgreSQL', 'Docker'],
       url: ''
     }
   ],
@@ -442,7 +569,7 @@ const CFG = {
     { t: 'OWASP Top 10 field notes', d: 'What each category looks like in real apps', url: '', s: 'Planned' },
     { t: 'CTF walkthroughs', d: 'Web and recon challenges, step by step', url: '', s: 'Planned' }
   ],
-  tools: ['Burp Suite', 'Caido', 'ffuf', 'subfinder', 'httpx', 'nuclei', 'katana', 'Nmap', 'Amass', 'gau', 'Python', 'Bash', 'Linux', 'Postman', 'Wireshark']
+  tools: ['Burp Suite', 'Caido', 'ffuf', 'subfinder', 'httpx', 'nuclei', 'katana', 'Nmap', 'Wireshark', 'Splunk', 'Sigma', 'BloodHound', 'Python', 'Bash', 'Linux', 'FastAPI', 'Kafka', 'Docker', 'scikit-learn', 'Terraform', 'Kubernetes', 'AWS']
 };
 /* ================================================ */
 
@@ -479,24 +606,48 @@ const tl = CFG.tools.map(t => `<span>${esc(t)}</span>`).join('');
 $('#tools').innerHTML = tl + tl;
 
 const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-const PIPE = ['root domain', 'subdomains', 'resolve', 'live hosts', 'crawl + archives', 'endpoints', 'diff + alert'];
-const MODS = [['recon', 70, 40], ['scanner', 330, 40], ['access checks', 50, 180], ['fuzzer', 350, 180], ['reports', 200, 200]];
+const PIPE = ['subdomains', 'resolve', 'live hosts', 'ports', 'technologies', 'URLs', 'screenshots'];
+const MODS = [['recon evidence', 70, 40], ['detectors', 330, 40], ['scope + rate', 50, 180], ['human review', 350, 180], ['reports', 200, 200]];
+const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>';
+const FLASK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>';
+const STATUS = {
+  Public: ['pub', GLOBE + 'Public repository'],
+  Private: ['', LOCK + 'Private repository'],
+  Lab: ['wip', FLASK + 'Lab project']
+};
 const vizHtml = k => k === 'hub'
   ? `<svg class="hub" viewBox="0 0 400 220" role="img" aria-label="Orchestrator dispatching jobs to modules">${MODS.map(([, x, y]) => `<line class="flow" x1="200" y1="110" x2="${x}" y2="${y}"/>`).join('')}
      <rect class="core" x="135" y="90" width="130" height="40" rx="10"/><text x="200" y="115" text-anchor="middle" style="fill:#22e4ff;font-weight:600">orchestrator</text>
      ${MODS.map(([t, x, y]) => `<rect class="mod" x="${x - 52}" y="${y - 15}" width="104" height="30" rx="8"/><text x="${x}" y="${y + 4}" text-anchor="middle">${t}</text>`).join('')}</svg>`
   : `<div class="pipe">${PIPE.map((s, i) => `<span style="animation-delay:${i * .8}s">${s}</span>`).join('<i>→</i>')}</div>`;
 $('#plist').innerHTML = (CFG.projects || []).map((p, n) => {
-  const wip = /build/i.test(p.status);
-  const link = isUrl(p.url) ? `<a class="btn mag" style="margin-top:20px;align-self:flex-start" href="${esc(p.url)}" target="_blank" rel="noopener">View project</a>` : '';
-  return `<article class="card proj rv" style="transition-delay:${n * 120}ms">
-    <span class="pst${wip ? ' wip' : ''}">${wip ? '<i class="dot" style="background:#ffcf4a;box-shadow:0 0 10px #ffcf4a"></i>In development · private' : LOCK + 'Private repository'}</span>
+  const [cls, label] = STATUS[p.status] || STATUS.Private;
+  const link = isUrl(p.url) ? `<a class="btn mag" style="margin-top:20px;align-self:flex-start" href="${esc(p.url)}" target="_blank" rel="noopener">View the code on GitHub</a>` : '';
+  const res = p.res ? `<div class="res"><b>${esc(p.res[0])}</b><span>${esc(p.res[1])}</span></div>` : '';
+  return `<article class="card proj rv${p.big ? ' big' : ''}" data-area="${esc(p.area)}" style="transition-delay:${(n % 4) * 90}ms">
+    <div class="ptop"><span class="area">${esc(p.area)}</span><span class="pst ${cls}">${label}</span></div>
     <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-    <div class="viz">${vizHtml(p.viz)}</div>
+    ${res}${p.viz ? `<div class="viz" style="margin-top:0">${vizHtml(p.viz)}</div>` : ''}
     <ul class="pts">${(p.points || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <div class="cats">${(p.stack || []).map(s => `<span>${esc(s)}</span>`).join('')}</div>${link}
   </article>`;
 }).join('');
+
+/* filter by area; the choice is kept only for this visit */
+const areaCount = a => CFG.projects.filter(p => a === 'All' || p.area === a).length;
+$('#filters').innerHTML = ['All', ...CFG.areas].map((a, i) => `<button class="fbtn" type="button" data-area="${esc(a)}" aria-pressed="${i === 0}">${esc(a)}<small>${areaCount(a)}</small></button>`).join('');
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.fbtn');
+  if (!b) return;
+  document.querySelectorAll('.fbtn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.proj').forEach(c => {
+    c.hidden = b.dataset.area !== 'All' && c.dataset.area !== b.dataset.area;
+    if (!c.hidden) c.classList.add('in');   // a card shown by a filter must not wait for a scroll reveal
+  });
+});
+
+$('#jobs').innerHTML = CFG.jobs.map(j => `<div class="job"><header><h3>${esc(j.role)}</h3><span class="when">${esc(j.when)}</span></header><p class="org">${esc(j.org)}</p><ul class="pts" style="margin:0">${j.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+$('#creds').innerHTML = CFG.creds.map(c => `<div class="cred"><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div>`).join('');
 
 $('#plats').innerHTML = CFG.platforms.map(p => {
   p.url = isUrl(p.url) ? p.url : '';
@@ -512,7 +663,13 @@ $('#posts').innerHTML = CFG.writeups.map(w => {
 }).join('');
 
 const L = [];
-if (CFG.email) L.push(`<button class="btn pri mag" type="button" data-copy="${esc(CFG.email)}">Copy email · ${esc(CFG.email)}</button>`);
+const DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+if (CFG.cv) {
+  const cvLink = cls => `<a class="btn ${cls}mag" href="${esc(CFG.cv)}" target="_blank" rel="noopener">Download CV ${DOWN}</a>`;
+  L.push(cvLink('pri '));
+  document.querySelector('.ctas').insertAdjacentHTML('beforeend', cvLink(''));
+}
+if (CFG.email) L.push(`<button class="btn ${CFG.cv ? '' : 'pri '}mag" type="button" data-copy="${esc(CFG.email)}">Copy email · ${esc(CFG.email)}</button>`);
 if (CFG.discord) L.push(`<button class="btn mag" type="button" data-copy="${esc(CFG.discord)}">Discord · ${esc(CFG.discord)}</button>`);
 for (const [k, v] of Object.entries(CFG.links)) if (isUrl(v)) L.push(`<a class="btn mag" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`);
 if (!L.length) L.push(`<a class="btn pri mag" href="#hero">Contact links coming soon</a>`);
@@ -540,7 +697,7 @@ const navLinks = [...document.querySelectorAll('nav ul a')];
 const secObs = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
-['findings', 'projects', 'method', 'skills', 'ctf', 'contact'].forEach(id => secObs.observe(document.getElementById(id)));
+['findings', 'projects', 'experience', 'method', 'skills', 'ctf', 'contact'].forEach(id => secObs.observe(document.getElementById(id)));
 
 /* ---------- reveal on scroll ---------- */
 const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), { threshold: .12 });
@@ -607,7 +764,7 @@ const SCRIPT = [
   ['d', 'HTTP/2 200  account=1002  (token issued to 1001)'],
   ['r', '[!] Tampered JWT accepted + IDOR: account takeover'],
   ['c', '$ ./report --severity critical --program private-vdp'],
-  ['h', '✓ Report submitted · triaged · acknowledged']
+  ['h', '✓ Report submitted · triaged · fixed · resolved']
 ];
 const tout = $('#tout');
 const runTerm = async () => {
@@ -726,10 +883,11 @@ const out = (txt, cls = '') => { const d = document.createElement('div'); if (cl
 const go = id => { close(); document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
 const linkList = () => Object.entries(CFG.links).filter(([, v]) => isUrl(v));
 const CMDS = {
-  help: () => out('whoami  findings  projects  skills  tools  ctf  writeups  contact  socials  clear  exit', 'h'),
-  projects: () => { (CFG.projects || []).forEach(p => out(`[${/build/i.test(p.status) ? 'BUILDING' : 'PRIVATE'}] ${p.name}: ${p.desc}`, 'h')); setTimeout(() => go('projects'), 900); },
-  whoami: () => { out(`${CFG.handle}: ${CFG.roles.join(' · ')}`); out('Hunting broken access control, auth flaws and logic bugs.'); },
-  findings: () => { out('[CRITICAL] Account takeover via JWT misconfiguration + IDOR · private VDP · acknowledged', 'r'); out('Jumping to findings…', 'd'); setTimeout(() => go('findings'), 700); },
+  help: () => out('whoami  findings  projects  experience  skills  tools  ctf  writeups  contact  socials  clear  exit', 'h'),
+  projects: () => { (CFG.projects || []).forEach(p => out(`[${p.area.toUpperCase()}] ${p.name}: ${p.res ? p.res[0] : p.desc}`, 'h')); setTimeout(() => go('projects'), 900); },
+  experience: () => { CFG.jobs.forEach(j => out(`${j.when}  ${j.role}, ${j.org}`)); CFG.creds.forEach(c => out(`${c.t} (${c.d})`, 'd')); setTimeout(() => go('experience'), 900); },
+  whoami: () => { out(`${CFG.handle}: ${CFG.roles.join(' · ')}`); out('Web and API testing, detection engineering and security tooling.'); },
+  findings: () => { out('[CRITICAL] Account takeover via JWT misconfiguration + IDOR · private VDP · resolved', 'r'); out('Jumping to findings…', 'd'); setTimeout(() => go('findings'), 700); },
   skills: () => { out(OWASP.map((t, i) => `A${String(i + 1).padStart(2, '0')} ${t}`).join('\n')); },
   tools: () => out(CFG.tools.join(', ')),
   ctf: () => { out('Categories: ' + CFG.ctfCats.join(', ')); setTimeout(() => go('ctf'), 700); },
@@ -755,7 +913,7 @@ cin.addEventListener('keydown', e => {
     const v = cin.value.trim(); cin.value = '';
     if (!v) return;
     hist.push(v); hi = hist.length;
-    out('sukuna@portfolio:~$ ' + v, 'c');
+    out('krish@portfolio:~$ ' + v, 'c');
     const f = CMDS[v.split(' ')[0].toLowerCase()];
     f ? f() : out(`command not found: ${v}. Try 'help'.`, 'r');
   } else if (e.key === 'ArrowUp' && hist.length) { hi = Math.max(0, hi - 1); cin.value = hist[hi]; e.preventDefault(); }
